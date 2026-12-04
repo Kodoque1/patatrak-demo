@@ -1,5 +1,7 @@
 # Patatrak — édition web
 
+🎮 [Jouer à la démo en ligne](https://kodoque1.github.io/patatrak-demo/)
+
 Tranche jouable en Rust et WebAssembly, issue de l’APK Android du 1er juillet 2016.
 Les trois grilles d’origine couvrent le déplacement latéral, le soulèvement des piles,
 la chute, les obstacles fixes et la disparition des séries verticales de quatre.
