@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16131c">
+  <title>Patatrak — Édition web</title>
+  <link rel="icon" href="assets/ic_launcher.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <main>
+    <aside>
+      <img class="studio" src="assets/wadaye_studio.png" alt="Wadaye Studio">
+      <h1>Patatrak<span>.</span></h1>
+      <p class="intro">Fais disparaître toutes les planches en alignant quatre planches de même couleur à la verticale.</p>
+      <nav aria-label="Niveaux" id="levels"></nav>
+      <details>
+        <summary>Comment jouer</summary>
+        <p>Sélectionne une planche puis utilise les flèches. Tu peux aussi la faire glisser à gauche ou à droite.</p>
+        <p>Une planche peut soulever la pile voisine s’il y a de la place au-dessus. Les blocs métalliques restent en place.</p>
+        <img src="assets/regle1.png" alt="Deux planches bleues rejoignent la pile du milieu.">
+      </details>
+    </aside>
+    <section class="machine" aria-label="Jeu">
+      <header>
+        <div><small id="level"></small><strong id="remaining"></strong></div>
+        <button id="sound" type="button" aria-pressed="false">Son coupé</button>
+      </header>
+      <div class="frame">
+        <div id="board" aria-label="Plateau"></div>
+        <div id="win" hidden>
+          <strong id="result"></strong>
+          <button id="next" type="button"></button>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="left" type="button" aria-label="Déplacer à gauche">←</button>
+        <button id="right" type="button" aria-label="Déplacer à droite">→</button>
+        <button id="retry" type="button">Recommencer</button>
+      </div>
+      <p id="status" role="status">Chargement du jeu…</p>
+    </section>
+  </main>
+</body>
+</html>
