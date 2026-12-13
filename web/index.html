@@ -15,32 +15,81 @@
       <img class="studio" src="assets/wadaye_studio.png" alt="Wadaye Studio">
       <h1>Patatrak<span>.</span></h1>
       <p class="intro">Fais disparaître toutes les planches en alignant quatre planches de même couleur à la verticale.</p>
+      <div class="tabs" role="tablist" aria-label="Mode">
+        <button id="tab-play" type="button" role="tab" aria-selected="true" aria-controls="play">Jouer</button>
+        <button id="tab-editor" type="button" role="tab" aria-selected="false" aria-controls="editor">Éditeur</button>
+      </div>
       <nav aria-label="Niveaux" id="levels"></nav>
       <details>
         <summary>Comment jouer</summary>
         <p>Sélectionne une planche puis utilise les flèches. Tu peux aussi la faire glisser à gauche ou à droite.</p>
         <p>Une planche peut soulever la pile voisine s’il y a de la place au-dessus. Les blocs métalliques restent en place.</p>
         <img src="assets/regle1.png" alt="Deux planches bleues rejoignent la pile du milieu.">
+        <img src="assets/regle2.png" alt="Quatre planches de même couleur alignées disparaissent.">
+        <p>Termine un niveau pour débloquer le suivant.</p>
       </details>
     </aside>
-    <section class="machine" aria-label="Jeu">
+
+    <section class="machine" id="play" role="tabpanel" aria-labelledby="tab-play">
       <header>
         <div><small id="level"></small><strong id="remaining"></strong></div>
-        <button id="sound" type="button" aria-pressed="false">Son coupé</button>
+        <div class="toggles">
+          <button id="music" type="button" aria-pressed="false">Musique</button>
+          <button id="sound" type="button" aria-pressed="false">Son</button>
+        </div>
       </header>
       <div class="frame">
         <div id="board" aria-label="Plateau"></div>
         <div id="win" hidden>
           <strong id="result"></strong>
-          <button id="next" type="button"></button>
+          <p id="score"></p>
+          <div class="win-actions">
+            <button id="replay" type="button">Rejouer</button>
+            <button id="next" type="button"></button>
+          </div>
         </div>
       </div>
       <div class="controls">
         <button id="left" type="button" aria-label="Déplacer à gauche">←</button>
         <button id="right" type="button" aria-label="Déplacer à droite">→</button>
+        <span id="moves" aria-live="off"></span>
+        <button id="hint" type="button">Indice</button>
         <button id="retry" type="button">Recommencer</button>
       </div>
       <p id="status" role="status">Chargement du jeu…</p>
+    </section>
+
+    <section class="machine editor" id="editor" role="tabpanel" aria-labelledby="tab-editor" hidden>
+      <header>
+        <div><small>Éditeur de niveaux</small><strong id="editor-count">0 planche</strong></div>
+        <select id="editor-base" aria-label="Partir d’une grille">
+          <option value="">Partir de…</option>
+        </select>
+      </header>
+      <div id="palette" role="radiogroup" aria-label="Pièce à poser"></div>
+      <div id="grid" aria-label="Grille à éditer"></div>
+      <div class="controls">
+        <button id="check" type="button">Vérifier</button>
+        <button id="test" type="button">Tester</button>
+        <button id="clear" type="button">Vider</button>
+      </div>
+      <p id="editor-status" role="status">Clique ou glisse sur la grille pour poser la pièce choisie. Clic droit pour effacer.</p>
+      <details class="share">
+        <summary>Partager et enregistrer</summary>
+        <div class="row">
+          <input id="save-name" type="text" maxlength="40" placeholder="Nom du niveau" aria-label="Nom du niveau">
+          <button id="save" type="button">Enregistrer</button>
+        </div>
+        <ul id="saved" aria-label="Mes niveaux"></ul>
+        <div class="row">
+          <button id="link" type="button">Copier le lien</button>
+          <button id="rust" type="button">Copier pour levels.rs</button>
+        </div>
+        <div class="row">
+          <input id="code" type="text" spellcheck="false" placeholder="Code de grille (60 caractères)" aria-label="Code de grille">
+          <button id="import" type="button">Importer</button>
+        </div>
+      </details>
     </section>
   </main>
 </body>
