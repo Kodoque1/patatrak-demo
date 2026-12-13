@@ -113,7 +113,7 @@ pub const SOLUTIONS: [&[(u8, u8, bool)]; 73] = [
     // APK 58
     &[(8, 3, false), (7, 0, true), (3, 2, false), (4, 2, false), (8, 1, true), (7, 4, false), (8, 4, false), (7, 3, false), (7, 2, false), (5, 0, true), (8, 3, true), (5, 1, true), (7, 2, true), (8, 3, true), (8, 1, false), (7, 0, true), (7, 1, true), (8, 0, true), (7, 2, true), (7, 4, false), (7, 3, false), (8, 3, true), (5, 4, false), (5, 3, false), (7, 1, true), (5, 2, false), (7, 2, false), (5, 1, false), (7, 1, false), (7, 2, false), (7, 1, false), (8, 0, true), (7, 1, true), (4, 1, true), (5, 1, true), (8, 0, true), (7, 1, true), (8, 1, false), (5, 0, true), (5, 1, true), (7, 2, false), (8, 1, false)],
     // APK 59
-    &[],
+    &[(11, 4, false), (11, 3, false), (11, 2, false), (11, 2, false), (11, 1, false), (10, 2, true), (11, 3, true), (10, 0, true), (10, 2, true), (10, 2, true), (10, 1, true), (11, 2, false), (11, 1, false), (10, 2, false), (11, 3, false), (11, 3, false), (11, 4, false), (11, 3, false), (10, 1, true), (11, 0, true), (11, 1, true), (11, 0, true), (11, 1, true), (5, 2, true), (11, 2, false), (11, 1, false), (11, 2, false), (11, 1, false), (11, 2, false), (10, 1, true), (11, 2, false), (10, 2, true), (10, 2, true), (11, 3, false), (11, 3, false), (10, 1, true), (11, 1, true), (10, 0, true), (11, 1, true), (11, 0, true), (11, 1, true), (5, 2, false)],
     // APK 60
     &[(9, 1, true), (6, 2, true), (6, 3, true), (9, 0, true), (9, 1, true), (9, 3, false), (5, 2, false), (6, 1, false), (9, 2, true), (9, 2, false), (9, 3, false), (9, 1, false)],
     // APK 61
