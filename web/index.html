@@ -19,7 +19,10 @@
         <button id="tab-play" type="button" role="tab" aria-selected="true" aria-controls="play">Jouer</button>
         <button id="tab-editor" type="button" role="tab" aria-selected="false" aria-controls="editor">Éditeur</button>
       </div>
-      <nav aria-label="Niveaux" id="levels"></nav>
+      <details id="levels-box" open>
+        <summary>Niveaux <span id="levels-count"></span></summary>
+        <nav aria-label="Niveaux" id="levels"></nav>
+      </details>
       <details>
         <summary>Comment jouer</summary>
         <p>Sélectionne une planche puis utilise les flèches. Tu peux aussi la faire glisser à gauche ou à droite.</p>
@@ -54,6 +57,7 @@
         <button id="right" type="button" aria-label="Déplacer à droite">→</button>
         <span id="moves" aria-live="off"></span>
         <button id="hint" type="button">Indice</button>
+        <button id="skip" type="button" hidden title="Aucune solution vérifiée pour ce niveau de l’APK">Passer</button>
         <button id="retry" type="button">Recommencer</button>
       </div>
       <p id="status" role="status">Chargement du jeu…</p>

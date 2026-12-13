@@ -39,8 +39,8 @@ export function createEditor({ game, onTest }) {
     status.textContent = text;
   }
 
-  function officialGrid(level) {
-    game.reset(level);
+  function officialGrid(index) {
+    game.reset_apk(index);
     const result = [];
     for (let row = 0; row < HEIGHT; row++) {
       for (let col = 0; col < WIDTH; col++) result.push(game.tile(row, col) & 255);
@@ -169,7 +169,8 @@ export function createEditor({ game, onTest }) {
     if (length === -1) say("Cette grille n’a pas de solution.");
     else if (length === -2) say("Grille trop complexe pour le solveur : elle reste jouable, sans garantie.");
     else if (length === 0) say("Les planches disparaissent toutes seules : il n’y a rien à jouer.");
-    else say(`Grille faisable en ${length} coup${length === 1 ? "" : "s"} au minimum.`);
+    else if (game.exact()) say(`Grille faisable en ${length} coup${length === 1 ? "" : "s"} au minimum.`);
+    else say(`Grille faisable, par exemple en ${length} coups.`);
     checked = length;
     return length;
   }
@@ -186,8 +187,13 @@ export function createEditor({ game, onTest }) {
   });
 
   const base = $("editor-base");
-  for (let level = 0; level < game.level_count(); level++) {
-    base.add(new Option(`Niveau ${level + 1}`, `level:${level}`));
+  const playable = new Map();
+  for (let level = 0; level < game.level_count(); level++) playable.set(game.apk_number(level) - 1, level);
+  for (let index = 0; index < game.apk_count(); index++) {
+    const label = playable.has(index)
+      ? `Niveau ${playable.get(index) + 1} (APK ${index + 1})`
+      : `APK ${index + 1}, impossible en l’état`;
+    base.add(new Option(label, `level:${index}`));
   }
   base.add(new Option("Grille vide avec sol", "floor"));
   base.addEventListener("change", () => {

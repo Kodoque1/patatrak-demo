@@ -1,4 +1,4 @@
-import { HEIGHT, WIDTH, TILES, decode, isPlank, spriteUrl } from "./tiles.js";
+import { HEIGHT, WIDTH, TILES, decode, isMovable, spriteUrl } from "./tiles.js";
 import { createEditor } from "./editor.js";
 
 const $ = (id) => document.getElementById(id);
@@ -22,6 +22,7 @@ let busy = true;
 let muted = true;
 let moves = 0;
 let best = 0;
+let bestExact = true;
 let gesture;
 
 function storedNumber(key, fallback) {
@@ -51,18 +52,19 @@ function renderLevels() {
     button.disabled = !open;
     button.setAttribute("aria-current", String(current.kind === "level" && current.index === index));
     if (open) {
-      button.textContent = `Niveau ${index + 1}`;
+      button.textContent = String(index + 1);
+      button.setAttribute("aria-label", `Niveau ${index + 1}`);
       button.addEventListener("click", () => { showView("play"); start(index); });
     } else {
       const lock = document.createElement("img");
       lock.src = "assets/cadena.png";
-      lock.alt = "";
-      button.append(lock, `Niveau ${index + 1}`);
+      lock.alt = `Niveau ${index + 1} verrouillé`;
+      button.append(lock);
       button.title = "Termine le niveau précédent pour le débloquer";
-      button.classList.add("locked");
     }
     nav.append(button);
   }
+  $("levels-count").textContent = `${Math.min(unlocked, game.level_count())} / ${game.level_count()} débloqués`;
 }
 
 function select(id) {
@@ -84,10 +86,10 @@ function render(clearing = false) {
       present.add(id);
       let node = pieces.get(id);
       if (!node) {
-        node = document.createElement(isPlank(kind) ? "button" : "div");
-        node.className = isPlank(kind) ? "piece" : "obstacle";
+        node = document.createElement(isMovable(kind) ? "button" : "div");
+        node.className = isMovable(kind) ? "piece" : "obstacle";
         node.style.setProperty("--sprite", spriteUrl(kind));
-        if (isPlank(kind)) {
+        if (isMovable(kind)) {
           node.type = "button";
           node.dataset.id = id;
           node.setAttribute("aria-pressed", "false");
@@ -121,9 +123,10 @@ function render(clearing = false) {
 }
 
 function win() {
-  const score = best > 0
-    ? `${moves} coup${moves === 1 ? "" : "s"}, le minimum est ${best}.${moves === best ? " Parfait !" : ""}`
-    : `${moves} coup${moves === 1 ? "" : "s"}.`;
+  const plural = (n) => `${n} coup${n === 1 ? "" : "s"}`;
+  let score = `${plural(moves)}.`;
+  if (best > 0 && bestExact) score = `${plural(moves)}, le minimum est ${best}.${moves === best ? " Parfait !" : ""}`;
+  else if (best > 0) score = `${plural(moves)}, la solution de référence en fait ${best}.${moves < best ? " Mieux que la référence !" : ""}`;
   $("score").textContent = score;
   if (current.kind === "custom") {
     $("result").textContent = "Grille réussie !";
@@ -177,7 +180,9 @@ function start(index) {
   renderLevels();
   begin(`Niveau ${index + 1} / ${game.level_count()}`);
   game.reset(index);
-  best = Math.max(game.solve(), 0);
+  best = Math.max(game.reference(index), 0);
+  bestExact = game.exact();
+  $("skip").hidden = game.verified(index) || index >= game.level_count() - 1;
   render();
   settle(generation);
 }
@@ -189,6 +194,8 @@ export function startCustom(grid, knownBest) {
   grid.forEach((kind, i) => game.set_custom(Math.floor(i / WIDTH), i % WIDTH, kind));
   game.reset_custom();
   best = knownBest ?? Math.max(game.solve(), 0);
+  bestExact = knownBest === undefined ? game.exact() : false;
+  $("skip").hidden = true;
   render();
   settle(generation);
 }
@@ -227,7 +234,9 @@ function giveHint() {
     return;
   }
   if (length < 1) {
-    status.textContent = "Grille trop complexe pour un indice.";
+    status.textContent = current.kind === "level" && !$("skip").hidden
+      ? "Grille trop complexe pour un indice. Tu peux passer ce niveau."
+      : "Grille trop complexe pour un indice.";
     return;
   }
   const code = game.hint();
@@ -240,14 +249,15 @@ function giveHint() {
   node.classList.remove("hinted", "hint-left", "hint-right");
   void node.offsetWidth;
   node.classList.add("hinted", code & 1 ? "hint-right" : "hint-left");
-  status.textContent = `Indice : pousse cette planche vers la ${code & 1 ? "droite" : "gauche"}. Encore ${length} coup${length === 1 ? "" : "s"} au mieux.`;
+  const left = `${length} coup${length === 1 ? "" : "s"}`;
+  status.textContent = `Indice : pousse cette planche vers la ${code & 1 ? "droite" : "gauche"}. ${game.exact() ? `Encore ${left} au mieux.` : `Une solution en ${left} reste possible.`}`;
 }
 
 export function showView(view) {
   const play = view === "play";
   $("play").hidden = !play;
   $("editor").hidden = play;
-  $("levels").hidden = !play;
+  $("levels-box").hidden = !play;
   $("tab-play").setAttribute("aria-selected", String(play));
   $("tab-editor").setAttribute("aria-selected", String(!play));
   if (!play) {
@@ -286,6 +296,11 @@ document.addEventListener("keydown", (event) => {
 $("left").addEventListener("click", () => move(-1));
 $("right").addEventListener("click", () => move(1));
 $("hint").addEventListener("click", giveHint);
+$("skip").addEventListener("click", () => {
+  if (current.kind !== "level") return;
+  unlock(current.index + 2);
+  start(current.index + 1);
+});
 $("retry").addEventListener("click", () => { if (game) restart(); });
 $("replay").addEventListener("click", restart);
 $("next").addEventListener("click", () => {
